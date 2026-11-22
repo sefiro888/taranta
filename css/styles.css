@@ -2524,3 +2524,96 @@ body.menu-abierto .cookies { opacity: 0; pointer-events: none; }
 }
 
 .formatos-intro { margin-bottom: clamp(2.4rem, 5vw, 3.8rem); }
+
+/* ------------------------------------------------------- La obra · carrusel inmersivo */
+.obra { position: relative; overflow: hidden; background: var(--carbon); color: var(--texto-inv); padding-block: clamp(3.5rem, 8vw, 6.5rem); isolation: isolate; }
+.obra__fondo, .obra__velo { position: absolute; inset: 0; z-index: -2; }
+.obra__fondo i {
+  position: absolute; inset: -8%; background-size: cover; background-position: center;
+  filter: blur(46px) saturate(1.15) brightness(.42); opacity: 0; transition: opacity 1400ms ease;
+}
+.obra__fondo i.es-visible { opacity: 1; }
+.obra__velo { z-index: -1; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(23,21,17,.78) 100%), linear-gradient(rgba(23,21,17,.55), transparent 22%, transparent 78%, rgba(23,21,17,.7)); }
+.obra__cabecera { max-width: 40rem; margin-bottom: clamp(1.6rem, 3.5vw, 2.6rem); }
+.obra__cabecera h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.02; }
+.obra__cabecera p:not(.kicker) { color: var(--texto-inv); max-width: 52ch; }
+
+.obra__escenario {
+  position: relative; width: 100%; height: clamp(420px, 74svh, 780px);
+  border: 1px solid rgba(216,192,137,.4); outline: 1px solid rgba(216,192,137,.18); outline-offset: 8px;
+  background: #0c0b09; overflow: hidden;
+}
+.obra__escenario:focus-visible { outline: 1px solid var(--dorado-claro); outline-offset: 8px; }
+.obra__escenario:fullscreen { height: 100svh; border: 0; outline: 0; background: #0c0b09; }
+.obra__slide { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity 1100ms ease, visibility 0s 1100ms; }
+.obra__slide.es-activa { opacity: 1; visibility: visible; transition: opacity 1100ms ease; }
+.obra__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: scale(1); }
+.obra--auto .obra__slide.es-activa img { animation: obra-zoom 9s ease-out forwards; }
+@keyframes obra-zoom { from { transform: scale(1); } to { transform: scale(1.055); } }
+.obra__slide::before { content: ''; position: absolute; inset: -6%; background: var(--fondo-slide) center / cover; filter: blur(34px) brightness(.55) saturate(1.1); }
+.obra__slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(12,11,9,.88)); pointer-events: none; }
+
+.obra__pie { position: absolute; left: clamp(1rem, 3vw, 2.4rem); bottom: clamp(1rem, 3vw, 2rem); right: clamp(4.5rem, 12vw, 9rem); z-index: 3; pointer-events: none; }
+.obra__num { margin: 0 0 .4rem; display: flex; align-items: baseline; gap: .6rem; }
+.obra__num b { font: 300 clamp(2.6rem, 6vw, 4.2rem)/1 var(--display); color: var(--dorado-claro); }
+.obra__num span { font-size: .72rem; letter-spacing: .22em; color: var(--texto-inv-s); }
+.obra__cap { margin: 0 0 .3rem; font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; color: var(--dorado-claro); }
+.obra__texto { margin: 0; max-width: 34ch; font: italic 400 clamp(1.25rem, 2.6vw, 1.75rem)/1.28 var(--display); color: var(--marfil); text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+.obra__slide figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.obra__pie > * { transition: opacity 500ms ease; }
+.obra__pie.es-cambiando > * { opacity: 0; }
+
+.obra__flecha, .obra__pantalla, .obra__play {
+  position: absolute; z-index: 4; width: 52px; height: 52px; cursor: pointer; font-size: 1.3rem; color: var(--marfil);
+  background: rgba(23,21,17,.5); backdrop-filter: blur(6px); border: 1px solid rgba(216,192,137,.45);
+  transition: background var(--trans-rapida), border-color var(--trans-rapida);
+}
+.obra__flecha { top: 50%; transform: translateY(-50%); }
+.obra__flecha--ant { left: clamp(.6rem, 2vw, 1.4rem); }
+.obra__flecha--sig { right: clamp(.6rem, 2vw, 1.4rem); }
+.obra__pantalla { top: clamp(.6rem, 2vw, 1.4rem); right: clamp(.6rem, 2vw, 1.4rem); width: 44px; height: 44px; font-size: 1.1rem; }
+.obra__flecha:hover, .obra__pantalla:hover, .obra__play:hover { background: rgba(216,192,137,.22); border-color: var(--dorado-claro); }
+.obra__flecha:focus-visible, .obra__pantalla:focus-visible, .obra__play:focus-visible { outline: 1px solid var(--dorado-claro); outline-offset: 3px; }
+
+.obra__mando { display: flex; align-items: center; gap: 1rem; margin-top: 1.6rem; }
+.obra__play { position: static; width: 44px; height: 44px; flex: none; font-size: .7rem; letter-spacing: -.1em; }
+.obra__marcas { flex: 1; display: flex; gap: 4px; }
+.obra__marcas button { flex: 1; height: 22px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
+.obra__marcas button::before { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: rgba(216,192,137,.3); transition: background var(--trans-rapida), height var(--trans-rapida), top var(--trans-rapida); }
+.obra__marcas button:hover::before { background: rgba(216,192,137,.7); }
+.obra__marcas button.es-activa::before { background: var(--dorado-claro); top: 9px; height: 4px; }
+.obra__marcas button:focus-visible { outline: 1px solid var(--dorado-claro); }
+
+.obra__capitulos { display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; margin-top: 1rem; }
+.obra__capitulos button {
+  background: none; border: 0; padding: .4rem 0; cursor: pointer; color: var(--texto-inv-s);
+  font: 400 .7rem/1 var(--texto-ff); letter-spacing: .22em; text-transform: uppercase; border-bottom: 1px solid transparent;
+  transition: color var(--trans-rapida), border-color var(--trans-rapida);
+}
+.obra__capitulos button span { font-family: var(--display); font-size: 1rem; letter-spacing: .05em; margin-right: .6rem; color: var(--dorado); }
+.obra__capitulos button:hover { color: var(--marfil); }
+.obra__capitulos button.es-activa { color: var(--marfil); border-bottom-color: var(--dorado-claro); }
+.obra__capitulos button:focus-visible { outline: 1px solid var(--dorado-claro); outline-offset: 4px; }
+
+/* Sin JavaScript: las fotos se apilan y se leen igual */
+.obra:not(.obra--js) .obra__escenario { height: auto; display: grid; gap: 1rem; border: 0; outline: 0; background: none; }
+.obra:not(.obra--js) .obra__slide { position: relative; opacity: 1; visibility: visible; }
+.obra:not(.obra--js) .obra__slide img { position: static; height: auto; }
+.obra:not(.obra--js) .obra__slide figcaption { position: static; width: auto; height: auto; clip-path: none; margin-top: .6rem; }
+.obra:not(.obra--js) .obra__slide::before, .obra:not(.obra--js) .obra__slide::after, .obra:not(.obra--js) .obra__pie, .obra:not(.obra--js) .obra__flecha,
+.obra:not(.obra--js) .obra__pantalla, .obra:not(.obra--js) .obra__mando, .obra:not(.obra--js) .obra__capitulos { display: none; }
+
+@media (max-width: 640px) {
+  .obra__escenario { height: clamp(460px, 74svh, 600px); outline-offset: 5px; }
+  .obra__slide img { height: calc(100% - 11rem); }
+  .obra__slide::after { background: linear-gradient(transparent 60%, rgba(12,11,9,.6)); }
+  .obra__flecha { top: auto; bottom: 1rem; transform: none; width: 44px; height: 44px; }
+  .obra__flecha--ant { left: auto; right: calc(1rem + 52px); }
+  .obra__flecha--sig { right: 1rem; }
+  .obra__pie { right: 1rem; bottom: 4.6rem; }
+  .obra__capitulos { gap: .3rem 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .obra__slide, .obra__slide.es-activa, .obra__fondo i { transition: none; }
+  .obra--auto .obra__slide.es-activa img { animation: none; }
+}

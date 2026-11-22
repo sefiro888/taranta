@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/images/yeseria-sala.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=98f22d4b">
+<link rel="stylesheet" href="css/styles.css?v=4d25d551">
 <link rel="stylesheet" href="css/responsive.css?v=3a9223ab">
 </head>
 <body>
@@ -218,6 +218,100 @@
   </div>
 </section>
 
+<!-- La obra: carrusel inmersivo -->
+<section class="obra" data-obra aria-labelledby="obra-titulo">
+  <div class="obra__fondo" aria-hidden="true"><i></i><i></i></div>
+  <div class="obra__velo" aria-hidden="true"></div>
+  <div class="contenedor obra__int">
+    <header class="obra__cabecera reveal">
+      <p class="kicker">La obra</p>
+      <h2 id="obra-titulo">Cada arco,<br>hecho a mano</h2>
+      <p>Antes de ser restaurante fue una obra larga y minuciosa. Estas fotos son del montaje: de un local vacío a una casa de yeso, azulejo y madera, trabajada a mano oficio a oficio.</p>
+    </header>
+
+    <div class="obra__escenario" role="region" aria-roledescription="carrusel" aria-label="Fotos del montaje del restaurante" tabindex="0">
+      <figure class="obra__slide" data-cap="I" data-titulo="Los cimientos">
+        <img src="assets/images/obra-local-vacio-sm.jpg" srcset="assets/images/obra-local-vacio-sm.jpg 900w, assets/images/obra-local-vacio.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: punto de partida: el local, vacío y a oscuras" fetchpriority="high">
+        <figcaption>Punto de partida: el local, vacío y a oscuras.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="I" data-titulo="Los cimientos">
+        <img src="assets/images/obra-estructura-sm.jpg" srcset="assets/images/obra-estructura-sm.jpg 900w, assets/images/obra-estructura.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: el esqueleto: perfiles metálicos que marcan cada sala" loading="lazy">
+        <figcaption>El esqueleto: perfiles metálicos que marcan cada sala.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="II" data-titulo="El yeso">
+        <img src="assets/images/obra-yesero-arco-sm.jpg" srcset="assets/images/obra-yesero-arco-sm.jpg 900w, assets/images/obra-yesero-arco.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: un yesero trabaja un arco desde el andamio" loading="lazy">
+        <figcaption>Un yesero trabaja un arco desde el andamio.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="II" data-titulo="El yeso">
+        <img src="assets/images/obra-yeseria-pared-sm.jpg" srcset="assets/images/obra-yeseria-pared-sm.jpg 900w, assets/images/obra-yeseria-pared.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: la yesería se trabaja en el sitio, arco a arco" loading="lazy">
+        <figcaption>La yesería se trabaja en el sitio, arco a arco.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="II" data-titulo="El yeso">
+        <img src="assets/images/obra-yeseria-panel-sm.jpg" srcset="assets/images/obra-yeseria-panel-sm.jpg 900w, assets/images/obra-yeseria-panel.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: los paneles de yesería van cubriendo la pared" loading="lazy">
+        <figcaption>Los paneles de yesería van cubriendo la pared.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="II" data-titulo="El yeso">
+        <img src="assets/images/obra-yeseria-detalle-sm.jpg" srcset="assets/images/obra-yeseria-detalle-sm.jpg 675w, assets/images/obra-yeseria-detalle.jpg 1200w" sizes="(max-width: 860px) 100vw, 80vw" width="675" height="900" alt="Obra de La Taranta: el detalle: la esquina de un arco, con su labor de yeso" loading="lazy">
+        <figcaption>El detalle: la esquina de un arco, con su labor de yeso.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="II" data-titulo="El yeso">
+        <img src="assets/images/obra-cornisa-sm.jpg" srcset="assets/images/obra-cornisa-sm.jpg 900w, assets/images/obra-cornisa.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: motivos nazaríes en una cornisa, pieza a pieza" loading="lazy">
+        <figcaption>Motivos nazaríes en una cornisa, pieza a pieza.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="III" data-titulo="El techo">
+        <img src="assets/images/obra-artesonado-sm.jpg" srcset="assets/images/obra-artesonado-sm.jpg 900w, assets/images/obra-artesonado.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: el artesonado de lacería, todavía entre andamios" loading="lazy">
+        <figcaption>El artesonado de lacería, todavía entre andamios.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="III" data-titulo="El techo">
+        <img src="assets/images/obra-techo-laceria-sm.jpg" srcset="assets/images/obra-techo-laceria-sm.jpg 675w, assets/images/obra-techo-laceria.jpg 1200w" sizes="(max-width: 860px) 100vw, 80vw" width="675" height="900" alt="Obra de La Taranta: el techo de lacería, visto desde el fondo del pasillo" loading="lazy">
+        <figcaption>El techo de lacería, visto desde el fondo del pasillo.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="IV" data-titulo="El azulejo">
+        <img src="assets/images/obra-azulejo-barra-sm.jpg" srcset="assets/images/obra-azulejo-barra-sm.jpg 900w, assets/images/obra-azulejo-barra.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: la barra de la sala, con la cinta de obra aún puesta" loading="lazy">
+        <figcaption>La barra de la sala, con la cinta de obra aún puesta.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="IV" data-titulo="El azulejo">
+        <img src="assets/images/obra-barra-azulejos-sm.jpg" srcset="assets/images/obra-barra-azulejos-sm.jpg 900w, assets/images/obra-barra-azulejos.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: el frente de la barra, cubierto de azulejo de colores" loading="lazy">
+        <figcaption>El frente de la barra, cubierto de azulejo de colores.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="IV" data-titulo="El azulejo">
+        <img src="assets/images/obra-barra-yeseria-sm.jpg" srcset="assets/images/obra-barra-yeseria-sm.jpg 900w, assets/images/obra-barra-yeseria.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: la barra ya revestida y rematada con yesería" loading="lazy">
+        <figcaption>La barra ya revestida y rematada con yesería.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="V" data-titulo="Los arcos">
+        <img src="assets/images/obra-arco-capitel-sm.jpg" srcset="assets/images/obra-arco-capitel-sm.jpg 675w, assets/images/obra-arco-capitel.jpg 1200w" sizes="(max-width: 860px) 100vw, 80vw" width="675" height="900" alt="Obra de La Taranta: arco y capitel de yesería, ya en su sitio" loading="lazy">
+        <figcaption>Arco y capitel de yesería, ya en su sitio.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="V" data-titulo="Los arcos">
+        <img src="assets/images/obra-arco-columnas-sm.jpg" srcset="assets/images/obra-arco-columnas-sm.jpg 900w, assets/images/obra-arco-columnas.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: arcos de herradura con sus capiteles" loading="lazy">
+        <figcaption>Arcos de herradura con sus capiteles.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="V" data-titulo="Los arcos">
+        <img src="assets/images/obra-arcos-capiteles-sm.jpg" srcset="assets/images/obra-arcos-capiteles-sm.jpg 900w, assets/images/obra-arcos-capiteles.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: columnas y arcos, con la obra todavía abierta" loading="lazy">
+        <figcaption>Columnas y arcos, con la obra todavía abierta.</figcaption>
+      </figure>
+      <figure class="obra__slide" data-cap="V" data-titulo="Los arcos">
+        <img src="assets/images/obra-arcos-dobles-sm.jpg" srcset="assets/images/obra-arcos-dobles-sm.jpg 900w, assets/images/obra-arcos-dobles.jpg 1600w" sizes="(max-width: 860px) 100vw, 80vw" width="900" height="675" alt="Obra de La Taranta: los arcos dobles, a punto de recibir a la sala" loading="lazy">
+        <figcaption>Los arcos dobles, a punto de recibir a la sala.</figcaption>
+      </figure>
+      <div class="obra__pie" aria-live="polite">
+        <p class="obra__num"><b data-obra-num>01</b><span>/ 16</span></p>
+        <p class="obra__cap" data-obra-cap-nombre></p>
+        <p class="obra__texto" data-obra-texto></p>
+      </div>
+      <button type="button" class="obra__flecha obra__flecha--ant" data-obra-ant aria-label="Foto anterior">←</button>
+      <button type="button" class="obra__flecha obra__flecha--sig" data-obra-sig aria-label="Foto siguiente">→</button>
+      <button type="button" class="obra__pantalla" data-obra-pantalla aria-label="Ver a pantalla completa">⤢</button>
+    </div>
+
+    <div class="obra__mando">
+      <button type="button" class="obra__play" data-obra-play aria-label="Pausar el pase automático">❚❚</button>
+      <div class="obra__marcas" data-obra-marcas></div>
+    </div>
+    <nav class="obra__capitulos" aria-label="Capítulos de la obra"><button type="button" data-obra-cap="I"><span>I</span>Los cimientos</button><button type="button" data-obra-cap="II"><span>II</span>El yeso</button><button type="button" data-obra-cap="III"><span>III</span>El techo</button><button type="button" data-obra-cap="IV"><span>IV</span>El azulejo</button><button type="button" data-obra-cap="V"><span>V</span>Los arcos</button></nav>
+  </div>
+</section>
+
 <section class="seccion fondo-marfil">
   <div class="contenedor">
     <div class="centro reveal" style="margin-bottom:2.5rem">
@@ -339,6 +433,7 @@
 </div>
 
 <script src="js/main.js?v=280275df"></script>
+<script src="js/obra.js?v=16ace04a"></script>
 <script src="js/navegacion.js?v=dbf55004"></script>
 <script src="js/cookies.js?v=ba796776"></script>
 <script src="js/reservas.js?v=ef9841dd"></script>
