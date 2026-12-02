@@ -6,6 +6,7 @@ Asi no hay que acordarse de anadir cada pagina nueva a mano.
 Uso:  python scripts/sitemap.py
 """
 import io, os, glob, datetime
+# Los ficheros google*.html son de verificación de Search Console: no son páginas.
 import sys
 
 # La consola de Windows usa cp1252 y revienta con tildes y simbolos.
@@ -35,7 +36,7 @@ POR_DEFECTO = '0.6'   # las fichas de provincia y lo que venga
 def generar():
     os.chdir(RAIZ)
     fecha = datetime.date.today().isoformat()
-    paginas = sorted(glob.glob('*.html'),
+    paginas = sorted((p for p in glob.glob('*.html') if not p.startswith('google')),
                      key=lambda p: (-float(PRIO.get(p, POR_DEFECTO)), p))
 
     filas = []

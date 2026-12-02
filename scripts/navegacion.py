@@ -172,7 +172,7 @@ def movil(actual):
 def aplicar():
     os.chdir(RAIZ)
     tocadas = 0
-    for p in sorted(glob.glob('*.html')):
+    for p in sorted(p for p in glob.glob('*.html') if not p.startswith('google')):
         s = io.open(p, encoding='utf-8').read()
         o = s
 

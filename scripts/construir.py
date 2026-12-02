@@ -53,7 +53,7 @@ def revisar():
     print()
     print('── 5 · Revisión')
 
-    paginas = sorted(glob.glob('*.html'))
+    paginas = sorted(p for p in glob.glob('*.html') if not p.startswith('google'))
     rotos, faltan, sin_firma = set(), set(), set()
 
     for p in paginas:

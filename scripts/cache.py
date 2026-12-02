@@ -44,7 +44,7 @@ def aplicar():
         refs += 1
         return ruta + '?v=' + h[ruta]
 
-    for p in sorted(glob.glob('*.html')):
+    for p in sorted(p for p in glob.glob('*.html') if not p.startswith('google')):
         s = io.open(p, encoding='utf-8').read()
         n = PATRON.sub(rep, s)
         if n != s:
