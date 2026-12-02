@@ -1,7 +1,7 @@
 /* =========================================================================
-   LA TARANTA - La arqueria: los cuatro espacios de la casa
+   LA TARANTA - La arqueria: los cinco espacios de la casa
    -------------------------------------------------------------------------
-   Cuatro vanos de arco nazari, uno por espacio. Al pasar el cursor o tocar,
+   Cinco vanos de arco nazari, uno por espacio. Al pasar el cursor o tocar,
    el vano se ilumina, los demas se atenuan y el panel cuenta la zona.
    No representa la distribucion real del local: es una composicion visual.
    ========================================================================= */
@@ -14,23 +14,29 @@
   var ESPACIOS = [
     { id: 'el-patio', nombre: 'El Patio', orden: 'I',
       titular: 'Donde empieza el día',
-      texto: 'Azulejo sevillano, plantas y tragaluz. Molletes de Antequera con AOVE temprano, tapas y vermut en la barra.',
-      img: 'assets/images/barra-azulejos.jpg',
-      alt: 'Barra de La Taranta con frente de azulejos andaluces',
+      texto: 'Azulejo sevillano, plantas y tragaluz. Molletes de Antequera con AOVE temprano, en la sala del tragaluz.',
+      img: 'assets/images/exp-patio-tragaluz.jpg',
+      alt: 'El Patio, con tragaluz, geranios en la pared y mesas de azulejo',
       enlace: 'restaurante.html#el-patio', cta: 'Ver El Patio' },
-    { id: 'el-cortijo', nombre: 'El Cortijo', orden: 'II',
+    { id: 'la-zona-de-tapeo', nombre: 'La zona de tapeo', orden: 'II',
+      titular: 'Donde la Alhambra está más que presente',
+      texto: 'La barra de azulejos, las mesas altas y los cuadros de Julio Romero de Torres. Tapas, vermut y aperitivo.',
+      img: 'assets/images/barra-azulejos.jpg',
+      alt: 'La barra de la zona de tapeo, con frente de azulejos andaluces y taburetes',
+      enlace: 'restaurante.html#la-zona-de-tapeo', cta: 'Ver la zona de tapeo' },
+    { id: 'el-cortijo', nombre: 'El Cortijo', orden: 'III',
       titular: 'El comedor de mantel largo',
       texto: 'Lámparas granadinas y tejas centenarias. Aquí se sirven la carta de autor y el menú degustación.',
-      img: 'assets/images/comedor-flores.jpg',
-      alt: 'Comedor principal El Cortijo, con arcos y flores',
+      img: 'assets/images/comedor-mesas-vestidas.jpg',
+      alt: 'Comedor El Cortijo, con columnas de ladrillo, techo de celosía y mesas puestas',
       enlace: 'restaurante.html#el-cortijo', cta: 'Ver El Cortijo' },
-    { id: 'la-bodega', nombre: 'La Bodega', orden: 'III',
+    { id: 'la-bodega', nombre: 'La Bodega', orden: 'IV',
       titular: 'La sala que se cierra',
-      texto: 'Arcos, columnas y barricas. Comidas de empresa, celebraciones y presentaciones con acceso de servicio propio.',
-      img: 'assets/images/arcos-barricas.jpg',
-      alt: 'La Bodega: arcos, columnas y barricas',
+      texto: 'Una sala aparte para comidas de empresa, celebraciones y presentaciones, con acceso de servicio propio.',
+      img: 'assets/images/bodega-mesas-redondas.jpg',
+      alt: 'La Bodega: mesas redondas vestidas de granate y mural de bodega al fondo',
       enlace: 'eventos.html', cta: 'Organizar un evento' },
-    { id: 'el-tablao', nombre: 'El Tablao', orden: 'IV',
+    { id: 'el-tablao', nombre: 'El Tablao', orden: 'V',
       titular: 'Donde suena el compás',
       texto: 'Escenario de madera, sillas de enea y el mirador de arcos al fondo. El flamenco estuvo en los planos desde el principio.',
       img: 'assets/images/tablao.jpg',
@@ -44,7 +50,7 @@
   var vanos = document.createElement('div');
   vanos.className = 'arqueria__vanos';
   vanos.setAttribute('role', 'tablist');
-  vanos.setAttribute('aria-label', 'Los cuatro espacios de La Taranta');
+  vanos.setAttribute('aria-label', 'Los cinco espacios de La Taranta');
 
   ESPACIOS.forEach(function (e, i) {
     var b = document.createElement('button');

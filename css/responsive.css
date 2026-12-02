@@ -52,9 +52,10 @@
 
   .trio, .cuarteto { grid-template-columns: 1fr; }
 
-  /* En tactil no hay cursor que pasear: los cuatro vanos se ven por igual
+  /* En tactil no hay cursor que pasear: los cinco vanos se ven por igual
      y el activo se distingue por nitidez y color, no por apagar los demas. */
   .arqueria__vanos { grid-template-columns: repeat(2, 1fr); gap: .8rem 1rem; }
+  .arqueria__vanos .vano:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - .5rem); justify-self: center; }
   .vano__arco { aspect-ratio: 4 / 5.2; }
   .vano__arco img { filter: saturate(.9) brightness(.95); }
   .vano__arco::after { background: linear-gradient(180deg, rgba(23,21,17,.05) 0%, rgba(23,21,17,.45) 100%); }
