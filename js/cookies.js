@@ -100,7 +100,7 @@
       '<a href="politica-privacidad.html#cookies">Más detalle</a>.</p>' +
       '</div>' +
       '<div class="cookies__botones">' +
-      '<button type="button" class="boton boton--fantasma" data-cookies-no>Solo lo imprescindible</button>' +
+      '<button type="button" class="boton" data-cookies-no>Rechazar</button>' +
       '<button type="button" class="boton" data-cookies-si>Aceptar</button>' +
       '</div>' +
       '</div>';
