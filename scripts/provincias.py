@@ -50,9 +50,10 @@ P = {
    'arte_t': 'La taranta, el cante de las minas',
    'arte': 'La taranta es el cante minero por excelencia, y Linares una de las cuencas donde se cantó. Nació abajo, en la galería, con la voz quebrada de quien trabaja a oscuras y sin compás fijo, porque en la mina no hay a quién seguir. De ahí viene el nombre de esta casa: un cante de mineros andaluces plantado en la tierra minera del norte.\n\nDe Linares era también Andrés Segovia, que sacó la guitarra de las tabernas y la llevó a las salas de concierto de medio mundo.',
    'arte_nota': 'Jaén tiene además sus propios fandangos, los de La Puerta de Segura, y las jotas de Siles y Albanchez.',
-   'habla_p': 'Ochío',
-   'habla': 'En Úbeda y en Baeza, el ochío es un pan de aceite con pimentón que se come solo o relleno. Pan de aceituneros: aguanta la mañana entera en el bolsillo del mandil.',
-   'habla_ej': '«Ponme un ochío con aceite».',
+   'habla_p': '¡Viva la Reina de Sierra Morena!',
+   'habla_frase': True,   # frase larga: se pone en un cuerpo menor que una palabra suelta
+   'habla': 'Es el vítor que se oye en toda la provincia de Jaén a la Virgen de la Cabeza, la Morenita, que se venera en su santuario del Cerro del Cabezo, en plena Sierra Morena, cerca de Andújar. Su romería, el último domingo de abril, es de raíces medievales y es la más antigua de España.',
+   'habla_ej': '',
    'cost_t': 'La recogida',
    'cost': 'Jaén es el mayor productor de aceite de oliva del mundo, y entre noviembre y febrero la provincia entera se para para recoger. El vareo, la cuadrilla, el almuerzo en el tajo. No es una faena: es un calendario que ordena el año y que ha ordenado la vida de las familias durante generaciones.\n\nCuando la aceituna se coge verde, al principio de la campaña, sale el aceite temprano: menos cantidad, más aroma y más intensidad. Es el A.O.V.E. temprano que aparece en nuestra carta.',
    'cost_cuando': 'Noviembre – febrero',
@@ -398,9 +399,9 @@ def pagina(pid, d, pase, G, inicio, pie, ant, sig, SALA):
       '<section class="seccion fondo-marfil">\n'
       '  <div class="contenedor--estrecho prov-palabra centro reveal">\n'
       '    <p class="kicker kicker--centro">El habla</p>\n'
-      '    <p class="prov-palabra__voz">' + d['habla_p'] + '</p>\n'
+      '    <p class="prov-palabra__voz' + (' prov-palabra__voz--frase' if d.get('habla_frase') else '') + '">' + d['habla_p'] + '</p>\n'
       '    <p class="prov-palabra__def">' + d['habla'] + '</p>\n'
-      '    <p class="prov-palabra__ej">' + d['habla_ej'] + '</p>\n'
+      + ('    <p class="prov-palabra__ej">' + d['habla_ej'] + '</p>\n' if d.get('habla_ej') else '') +
       '  </div>\n'
       '</section>\n\n'
 

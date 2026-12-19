@@ -465,6 +465,27 @@ p:last-child { margin-bottom: 0; }
     linear-gradient(180deg, rgba(20,18,14,.66) 0%, rgba(20,18,14,.1) 24%, rgba(20,18,14,.4) 70%, rgba(20,18,14,.88) 100%),
     radial-gradient(120% 80% at 50% 110%, rgba(126,120,36,.2), transparent 62%);
 }
+/* Carrusel de la cabecera (chef.html): funde una foto con otra */
+.hero__carrusel .hero__slide {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease;
+}
+.hero__carrusel .hero__slide.es-activa { opacity: 1; }
+.hero__carrusel-marcas {
+  position: absolute; z-index: 2; right: var(--gutter); bottom: clamp(1rem, 3vh, 1.8rem);
+  display: flex; gap: .15rem;
+}
+.hero__carrusel-marcas button {
+  /* el botón mide 44 px para el dedo; la rayita visible es el ::before */
+  position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+}
+.hero__carrusel-marcas button::before {
+  content: ''; position: absolute; left: 6px; right: 6px; top: 50%; height: 2px; margin-top: -1px;
+  background: rgba(244,236,222,.45); transition: background .3s;
+}
+.hero__carrusel-marcas button[aria-current="true"]::before { background: var(--marfil); }
+.hero__carrusel-marcas button:focus-visible { outline: 2px solid var(--marfil); outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .hero__carrusel .hero__slide { transition: none; } }
+
 .hero__int {
   width: min(100% - (var(--gutter) * 2), var(--ancho)); margin-inline: auto;
   /* el contenido nunca arranca por debajo de la cabecera fija */
@@ -2051,6 +2072,7 @@ body.menu-abierto .cookies { opacity: 0; pointer-events: none; }
   font-family: var(--display); font-style: italic; font-weight: 400;
   font-size: clamp(3.6rem, 2rem + 8vw, 8rem); line-height: 1; color: var(--oliva); margin: .2rem 0 1rem;
 }
+.prov-palabra__voz--frase { font-size: clamp(2.4rem, 1.2rem + 5vw, 4.8rem); line-height: 1.08; max-width: 14ch; margin-inline: auto; }
 .prov-palabra__def { max-width: 54ch; margin-inline: auto; font-size: 1.1rem; line-height: 1.7; color: var(--texto-medio); }
 .prov-palabra__ej {
   margin-top: 1.4rem; font-family: var(--display); font-style: italic; font-size: 1.35rem; color: var(--terracota);

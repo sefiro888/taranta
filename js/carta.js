@@ -1,5 +1,5 @@
 /* =========================================================================
-   LA TARANTA - Cartas digitales: tres cartas, filtros, buscador y ficha
+   LA TARANTA - Cartas digitales: dos cartas, filtros, buscador y ficha
    Los datos viven en data/menu-data.js
    ========================================================================= */
 (function () {
@@ -24,6 +24,7 @@
 
   /* --------------------------------------------------------- Precio HTML */
   function precioHTML(p) {
+    if (p.precio == null) return '<p class="plato__precio"><small>Precio a consultar</small></p>';   /* precio aún sin confirmar */
     if (p.precioMedia) {
       return '<p class="plato__precio">' + euros(p.precio) +
         '<small>entera · media ' + euros(p.precioMedia) + '</small></p>';
@@ -81,6 +82,7 @@
         if (p.minimo) etiquetas.push('<span class="etiqueta etiqueta--aviso">M&iacute;nimo ' + p.minimo + ' personas</span>');
         if (p.espera) etiquetas.push('<span class="etiqueta etiqueta--aviso">Elaboraci&oacute;n: ' + p.espera + '</span>');
         if (p.destacado) etiquetas.push('<span class="etiqueta etiqueta--destacado">Recomendado de la casa</span>');
+        if (p.premio) etiquetas.push('<span class="etiqueta etiqueta--destacado">' + p.premio + '</span>');
         if (p.nota) etiquetas.push('<span class="etiqueta">' + p.nota + '</span>');
         if (etiquetas.length) html += '<div class="plato__etiquetas">' + etiquetas.join('') + '</div>';
 
@@ -230,7 +232,7 @@
     var ap = ficha.querySelector('[data-ficha-apunte]');
     ap.textContent = p.apunte || '';
     ap.hidden = !p.apunte;
-    ficha.querySelector('[data-ficha-precio]').innerHTML =
+    ficha.querySelector('[data-ficha-precio]').innerHTML = p.precio == null ? '<small>Precio a consultar</small>' :
       p.precioMedia ? euros(p.precio) + ' <small>ración entera</small> · ' + euros(p.precioMedia) + ' <small>media</small>'
                     : euros(p.precio) + (p.unidad ? ' <small>por ' + p.unidad + '</small>' : '');
 
@@ -239,6 +241,7 @@
     if (p.minimo) et.push('<span class="etiqueta etiqueta--aviso">Mínimo ' + p.minimo + ' personas</span>');
     if (p.espera) et.push('<span class="etiqueta etiqueta--aviso">Elaboración: ' + p.espera + '</span>');
     if (p.destacado) et.push('<span class="etiqueta etiqueta--destacado">Recomendado</span>');
+    if (p.premio) et.push('<span class="etiqueta etiqueta--destacado">' + p.premio + '</span>');
     ficha.querySelector('[data-ficha-etiquetas]').innerHTML = et.join('');
 
     ficha.querySelector('[data-ficha-credito]').textContent =

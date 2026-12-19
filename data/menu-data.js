@@ -15,30 +15,25 @@ window.LT_AVISO_PRECIOS =
   'Precios y denominaciones tomados de las cartas facilitadas por el restaurante. ' +
   'Pendientes de confirmación antes de la publicación definitiva.';
 
-/* Tres cartas, tres momentos del dia */
+/* Dos cartas: la del Patio y la barra (desayunos y raciones, juntas) y la de autor */
 window.CARTAS = [
-  { id: 'desayunos', nombre: 'Desayunos',
-    titular: 'El Patio despierta',
-    texto: 'Molletes de Antequera con nuestro AOVE temprano, tortillas recién hechas y el dulce del día. Andalucía también se desayuna.' },
-  { id: 'raciones', nombre: 'Raciones y barra',
-    titular: 'Para compartir de pie o sentados',
-    texto: 'La barra del sur: fritura, jamón, quesos y guisos en media ración o entera. Lo que se pide sin pensar.' },
+  { id: 'patio', nombre: 'Desayunos, tapas y raciones',
+    titular: 'En el Patio y en la barra',
+    texto: 'Desayunos con molletes de Antequera y nuestro AOVE temprano, el dulce del día, y tapas y raciones de la barra del sur: fritura, jamón, quesos y guisos en media ración o entera. Se sirve en la zona del Patio y de la barra.' },
   { id: 'autor', nombre: 'Carta de autor',
-    titular: 'Alta cocina andaluza',
-    texto: 'El recetario del sur pasado por la técnica de hoy, en el comedor El Cortijo.' }
+    titular: 'Alta cocina en la zona del Cortijo',
+    texto: 'El recetario del sur pasado por la técnica de hoy. Se sirve en la zona del Cortijo.' }
 ];
 
 /* ------------------------------------------------------------------ CARTA */
 window.MENU_DATA = {
   categorias: [
     /* --- Desayunos --- */
-    { id: 'molletes', carta: 'desayunos', nombre: 'Molletes de Antequera', kicker: 'Con nuestro A.O.V.E. temprano',
+    { id: 'molletes', carta: 'patio', nombre: 'Molletes de Antequera', kicker: 'Con nuestro A.O.V.E. temprano',
       texto: 'El pan tierno de Antequera, abierto y regado con el aceite de oliva virgen extra de la casa.' },
-    { id: 'tortillas', carta: 'desayunos', nombre: 'Nuestras tortillas', kicker: 'Recién cuajadas',
-      texto: 'Tortilla de patatas con queso de cabra y cebolla caramelizada, recién cuajada.' },
 
     /* --- Raciones --- */
-    { id: 'raciones', carta: 'raciones', nombre: 'Nuestras raciones', kicker: 'Media o entera',
+    { id: 'raciones', carta: 'patio', nombre: 'Nuestras raciones', kicker: 'Media o entera',
       texto: 'Fritura andaluza, ibéricos, quesos y guisos para compartir en la barra o en la mesa.' },
 
     /* --- Carta de autor --- */
@@ -69,9 +64,7 @@ window.MENU_DATA = {
     { id: 'b4', cat: 'molletes', nombre: 'Mantequilla y mermelada',
       desc: 'Para quien prefiere empezar el día en dulce.', precio: 3.00 },
 
-    { id: 't2', cat: 'tortillas', nombre: 'Tortilla de patatas de queso de cabra y cebolla caramelizada',
-      desc: 'Con queso de cabra y cebolla caramelizada.', precio: 4.00, destacado: true },
-    { id: 't3', cat: 'tortillas', nombre: 'Dulce típico del día',
+    { id: 't3', cat: 'molletes', nombre: 'Dulce típico del día',
       desc: 'El dulce andaluz que toque cada mañana.', precio: 0.50, unidad: 'unidad' },
 
     /* ======================= RACIONES ======================== */
@@ -80,7 +73,7 @@ window.MENU_DATA = {
     { id: 'n2', cat: 'raciones', nombre: 'Tabla de quesos andaluces',
       desc: 'Con toques dulces y crujientes.', precio: 26.80, destacado: true, },
     { id: 'n3', cat: 'raciones', nombre: 'Salmorejo cordobés',
-      desc: 'Huevo y jamón asado.', precio: 6.50, },
+      desc: 'Huevo y jamón asado.', precio: 6.50, destacado: true, },
     { id: 'n4', cat: 'raciones', nombre: 'Papas bravas «La Taranta»',
       desc: 'Las de la casa.', precio: 14.00 },
     { id: 'n5', cat: 'raciones', nombre: 'Croquetas melosas de huevos fritos con chorizo',
@@ -91,7 +84,7 @@ window.MENU_DATA = {
     { id: 'n7', cat: 'raciones', nombre: 'Calamares a la andaluza',
       desc: 'Enharinados y fritos al momento.', precio: 19.50, precioMedia: 11.00, destacado: true, },
     { id: 'n8', cat: 'raciones', nombre: 'Cazón en adobo con ali oli cítrico',
-      desc: 'El adobo gaditano de toda la vida.', precio: 19.50, precioMedia: 11.00,
+      desc: 'El adobo gaditano de toda la vida.', precio: 19.50, precioMedia: 11.00, destacado: true,
       apunte: 'En Cádiz lo llaman bienmesabe: el cazón se deja macerar en vinagre, comino, orégano, pimentón y ajo antes de pasar por la harina.', },
     { id: 'n9', cat: 'raciones', nombre: 'Fritos de bacalao sobre pisto dulce',
       desc: 'Bacalao frito sobre pisto dulce.', precio: 20.00 },
@@ -121,7 +114,7 @@ window.MENU_DATA = {
       desc: 'Sobre hummus de berenjena asada a fuego vivo.', precio: 18.50 },
 
     { id: 'f1', cat: 'frios', nombre: 'Salmorejo cremoso de manzana',
-      desc: 'AOVE texturizado, berberecho y tierra de aceituna negra.', precio: 8.50, destacado: true, },
+      desc: 'AOVE texturizado, berberecho y tierra de aceituna negra.', precio: 8.50, destacado: true,      premio: 'Premio al mejor salmorejo andaluz', },
     { id: 'f2', cat: 'frios', nombre: 'Perdiz en escabeche',
       desc: 'Brotes tiernos, mango, cherries asados y helado de queso Payoyo regado con su jugo.', precio: 19.00 },
     { id: 'f3', cat: 'frios', nombre: 'Tartar de trucha Aguasmulas de Cazorla',
@@ -135,25 +128,25 @@ window.MENU_DATA = {
       desc: 'Crema de cuarrécano con toque picante y esponja de plácton.', precio: 27.80, destacado: true,
       nota: 'Grafía de «cuarrécano» y «plácton» según la carta original: pendiente de confirmar.' },
     { id: 'c2', cat: 'calientes', nombre: 'Mollejas de cordero salteadas',
-      desc: 'Sepia, alcachofas y jugo de ostras.', precio: 26.00, destacado: true, },
+      desc: 'Sepia, alcachofas y jugo de ostras.', precio: 26.00, },
     { id: 'c3', cat: 'calientes', nombre: 'Guiso de manitas de cerdo',
       desc: 'Setas de temporada, parmentier, yema de coral y trufa.', precio: 21.00 },
     { id: 'c5', cat: 'calientes', nombre: 'Parrillada de verduras',
       desc: 'Con cremita de romescu.', precio: 33.50 },
     { id: 'c4', cat: 'calientes', nombre: 'Croquetas melosas de rabo de toro',
       desc: 'Velo de panceta ibérica y gel de cebolla caramelizada.', precio: 18.00,
-      unidades: '6 unidades' },
+      unidades: '6 unidades', destacado: true },
 
     { id: 'r1', cat: 'arroces', nombre: 'Arroz meloso de lagarto ibérico',
       desc: 'Anguila ahumada, alioli de pimientos verdes y foie fresco.', precio: 18.50,
-      unidad: 'persona', minimo: 2, espera: '20 minutos aproximadamente' },
+      unidad: 'persona', minimo: 2, espera: '20 minutos aproximadamente', destacado: true },
     { id: 'r2', cat: 'arroces', nombre: 'Arroz negro de gamba roja',
       desc: 'Vieira a la brasa y mayonesa de kimchee.', precio: 20.50,
-      unidad: 'persona', minimo: 2, espera: '20 minutos aproximadamente', destacado: true, },
+      unidad: 'persona', minimo: 2, espera: '20 minutos aproximadamente' },
 
     { id: 'p1', cat: 'lonja', nombre: 'Lubina', desc: 'Ajoatao y caldo de jamón ibérico.', precio: 28.00,
       apunte: 'El ajoatao es el ajo majado con patata y aceite que se come en el interior de Málaga y Granada. Aquí hace de cama del pescado.' },
-    { id: 'p2', cat: 'lonja', nombre: 'Lomo de atún rojo', desc: 'Verduras en tempura y crema de pimientos asados.', precio: 32.00 },
+    { id: 'p2', cat: 'lonja', nombre: 'Lomo de atún rojo', desc: 'Verduras en tempura y crema de pimientos asados.', precio: 32.00, destacado: true },
     { id: 'p3', cat: 'lonja', nombre: 'Corvina soasada', desc: 'Crema de lombarda, langostinos de Sanlúcar y alga codium.', precio: 30.00 },
     { id: 'p4', cat: 'lonja', nombre: 'Rodaballo a la brasa', desc: 'Crema de azafrán, almendra, sidra, espárragos verdes y almejas.', precio: 34.00, destacado: true, },
 
@@ -167,8 +160,9 @@ window.MENU_DATA = {
     { id: 'm4', cat: 'carnes', nombre: 'Carrillada de ternera estofada al oloroso',
       apunte: 'El rinrán es de Cazorla, en la sierra de Jaén: pimiento seco, tomate y patata majados juntos. Cocina de aceituneros.',
       desc: 'Sobre crema de patata y A.O.V.E.', precio: 28.00, },
-    { id: 'm5', cat: 'carnes', nombre: 'Chuletón de vaca clandestina', desc: 'Con papas y padrón.',
-      precio: 55.00, unidad: 'kg', destacado: true },
+    { id: 'm5', cat: 'carnes', nombre: 'Solomillo de vaca', desc: 'Con puré de patatas y queso.',
+      /* PRECIO PENDIENTE: el cliente aún no lo ha dado. Sin precio, la carta pone «Precio a consultar». */
+      precio: null },
 
     { id: 'd1', cat: 'postres', nombre: 'Espuma de leche merengada', desc: 'Crema de galletas y helado de Baileys.', precio: 7.00, },
     { id: 'd2', cat: 'postres', nombre: 'Tarta de queso cremosa', desc: 'Dulce de leche, chocolate blanco texturizado y frutos rojos liofilizados.', precio: 7.00 },

@@ -27,7 +27,7 @@
     { id: 'el-cortijo', nombre: 'El Cortijo', orden: 'III',
       titular: 'El comedor de mantel largo',
       texto: 'Lámparas granadinas y tejas centenarias. Aquí se sirven la carta de autor y el menú degustación.',
-      img: 'assets/images/comedor-mesas-vestidas.jpg',
+      img: 'assets/images/cortijo-comedor-1.jpg',
       alt: 'Comedor El Cortijo, con columnas de ladrillo, techo de celosía y mesas puestas',
       enlace: 'restaurante.html#el-cortijo', cta: 'Ver El Cortijo' },
     { id: 'la-bodega', nombre: 'La Bodega', orden: 'IV',
